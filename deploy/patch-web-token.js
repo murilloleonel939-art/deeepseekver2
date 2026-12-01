@@ -21,9 +21,8 @@
  *
  * Written as ESM on purpose: this repository sets "type": "module", so a
  * `require`-based script dies with "require is not defined in ES module scope"
- * and the boot would silently skip the patch. (patch-claude-mem-adapter.js has
- * that defect; it survives only because the adapter is usually already patched
- * and the call is skipped.)
+ * and the boot would silently skip the patch. (patch-claude-mem-adapter.cjs
+ * carries the same hazard; it is CommonJS, so it ships as `.cjs`.)
  *
  * Idempotent: a file carrying the marker is left untouched. Fails soft: if a
  * future DSH changes the function shape, it reports that and leaves the plugin

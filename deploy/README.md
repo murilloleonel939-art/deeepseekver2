@@ -13,7 +13,7 @@ after a redeploy, read [`ESTADO-DEL-DESPLIEGUE.md`](./ESTADO-DEL-DESPLIEGUE.md).
 | `deploy/SKILLS-MANIFEST.md` | Human-readable list of what the tarball contains. |
 | `deploy/install-scan-tools.sh` | Installs the security scanners into `/root/.local/bin` and `/root/.venvs/sec`. |
 | `deploy/llm-shim.py` | OpenAI-compatible endpoint on `127.0.0.1:37778` in front of pateway2gpt, pinned to `gpt-6-luna`. |
-| `deploy/patch-claude-mem-adapter.js` | Adds the missing session registration and close handlers so memory becomes recallable. |
+| `deploy/patch-claude-mem-adapter.cjs` | Adds the missing session registration and close handlers so memory becomes recallable. |
 | `entrypoint.sh` (repo root) | Restores anything missing, then starts DSH. |
 
 The `Dockerfile` copies `deploy/` and `entrypoint.sh` into the image and uses the
@@ -104,7 +104,7 @@ gaps:
 2. It never closes a session. DSH has no Claude-Code-style stop hook, so
    `agent/disposed` is the only available signal.
 
-`deploy/patch-claude-mem-adapter.js` adds both:
+`deploy/patch-claude-mem-adapter.cjs` adds both:
 
 | DSH event | Worker call |
 |-----------|-------------|

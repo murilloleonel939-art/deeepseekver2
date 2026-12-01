@@ -32,7 +32,11 @@
  * file alone rather than corrupting a running adapter.
  *
  * Usage:
- *   node patch-claude-mem-adapter.js [path-to-adapter-index.js]
+ *   node patch-claude-mem-adapter.cjs [path-to-adapter-index.js]
+ *
+ * Written as CommonJS and named `.cjs` on purpose: this repository sets
+ * "type": "module", so a `.js` file with `require` dies with "require is not
+ * defined in ES module scope" and the boot would silently skip the patch.
  */
 
 'use strict'

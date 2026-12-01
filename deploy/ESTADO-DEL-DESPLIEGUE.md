@@ -44,7 +44,7 @@ En la raíz: `Dockerfile`, `entrypoint.sh` y la carpeta `deploy/`.
 | `deploy/skills.tar.gz` | Los 67 skills. Fuente de verdad de `/root/.agents/skills` |
 | `deploy/SKILLS-MANIFEST.md` | Lista legible de esos skills |
 | `deploy/llm-shim.py` | Endpoint compatible con OpenAI para claude-mem, fijado a `gpt-6-luna` |
-| `deploy/patch-claude-mem-adapter.js` | Añade el ciclo de vida de sesiones al adaptador de claude-mem |
+| `deploy/patch-claude-mem-adapter.cjs` | Añade el ciclo de vida de sesiones al adaptador de claude-mem |
 | `deploy/install-scan-tools.sh` | Instala los 8 escáneres de seguridad |
 | `deploy/README.md` | Documentación técnica de todo lo anterior |
 
