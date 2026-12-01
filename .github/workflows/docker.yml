@@ -25,4 +25,6 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/murilloleonel939-art/deeepseekver2:latest
+          tags: |
+            ghcr.io/murilloleonel939-art/deeepseekver2:latest
+            ghcr.io/murilloleonel939-art/deeepseekver2:${{ github.sha }}

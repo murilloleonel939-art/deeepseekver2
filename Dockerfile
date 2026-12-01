@@ -1,4 +1,4 @@
-FROM node:24-slim
+FROM node:24.22.3-slim
 
 # python3-venv lets the entrypoint rebuild the graphify and security-tool venvs
 # without apt-get on a fresh volume; curl fetches npm and the scan binaries.

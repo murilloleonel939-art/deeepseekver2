@@ -137,6 +137,17 @@ SETTINGS
   log "claude-mem settings written"
 }
 
+# The shipped profile patch is a bare `[]` flow sequence. Block entries appended
+# after it are not valid YAML ("expected '<document start>', but found
+# '<block sequence start'"), and loadProfile refuses the whole profile, so a
+# fresh volume never boots. Drop that placeholder before the first append; a
+# patch that already holds block entries, or only comments, is left alone.
+open_patch_array() {
+  local patch="$1"
+  [ -f "$patch" ] || return 0
+  sed -i '/^[[:space:]]*\[\][[:space:]]*$/d' "$patch"
+}
+
 # The DSH profile must carry the adapter and its flags; a fresh volume has neither.
 ensure_profile_adapter() {
   local pkg
@@ -155,6 +166,7 @@ ensure_profile_adapter() {
   [ -f "$patch" ] || return 0
   if grep -q '@claude-mem/dsh' "$patch" 2>/dev/null; then return 0; fi
   if [ "$CHECK_ONLY" = 1 ]; then missing "claude-mem adapter flags absent from the profile patch"; return 1; fi
+  open_patch_array "$patch"
   cat >> "$patch" <<'PATCH'
 - id: claude-mem
   name: "@claude-mem/dsh"
@@ -223,6 +235,7 @@ ensure_web_auth_config() {
     return 0
   fi
   if [ "$CHECK_ONLY" = 1 ]; then missing "web auth config absent from the profile patch"; return 1; fi
+  open_patch_array "$patch"
   {
     cat <<'PATCH'
 - id: connection
